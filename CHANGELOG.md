@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.49] - 2026-12-04
+
+### Added
+- Added `⭐ Star on GitHub` (`star`) CTA link in `dkb-foot` (`src/client/30-settings.js`) with synced EN/ZH locales, `< 220 KiB` bundle guard compliance (`lib/client.js`), and full `docs/design/DESIGN.md` (#433, #435).
+
+## 0.2.48
+
+- Security: проверка `dsh-auth` cookie больше не использует захардкоженный список портов 3000/3080/3082 — авторитет вычисляется из Host, `socket.localPort` (или `DSH_PORT`/`PORT`) и bare loopback-хостов; cookie без Host не считается подтверждённым loopback-авторитетом (Fixes: #429).
+- Chore: добавлен бюджетный guard клиентского бандла — `scripts/check-client-budget.mjs` (лимит 256 KiB, предупреждение с 90%), подключён к `build-client`; тест фиксирует текущий размер (Fixes: #431).
+- Docs: `#430` (сплит `worktree.js` 1031, `store.js` 1017, `launcher.js` 844) остаётся открытым: для каждого файла нужен разбор зависимостей перед выносом, это отдельная задача.
+
 ## [0.2.47] - 2026-11-27
 
 ### Fixed
