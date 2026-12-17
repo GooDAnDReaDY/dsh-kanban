@@ -1,3 +1,13 @@
+## 0.2.52 (2026-12-17)
+
+### Fixed
+- Security: worktree diff, commits, discard, snapshot/rollback and PR-description now require canonical path fence, repository ownership and registered worktree before Git; board imports sanitize unsafe branches, worktrees and non-HTTP task links (#443, #454).
+- Security: `remoteSudoUser` validated as POSIX username; removed unquoted SSH command injection vector (#446); task modal links use shared `http(s)` allowlist (#454).
+- Remote mode: all `/dsh-kanban/*` routes relay to remote DSH including SSE; start/resume/batch/cron/queue receive configured gitRunner and workspaceRegistry (#444, #450); updater POST accepts DSH Desktop loopback while LAN without sec-fetch-site stays rejected (#445).
+- Store and watchdog: `rowToTask` returns `stalled`; `listTasks` supports `column`/`allBoards` and watchdog scans all boards; `secureStorePermissions` touches only owned DB/backup files; negative caches no longer stick (#447, #449, #456, #460).
+- Launch and API: batch returns 409 `model-not-selected`; task forge provider passed for triage/subtask/PR; dependency gate applied to runTask/runBatch/cron/queue; subtask columns validated (#448, #451, #452, #453).
+- UI and hygiene: settings card exposes `aria-expanded`/`aria-controls`; dead config reads removed (`githubUrl`, `usdRate`, `currency`, `defaultAgentPreset`, `resolvedRemoteServerToken`); unused imports eliminated with AST guard; cron ticks guarded with pre-await schedule advance (#455, #457, #458, #459).
+
 ## 0.2.51 (2026-12-14)
 
 - Fix: ???????? `engines.dsh` ? ????? 0.3-arm ???? DSH-?????; ?? DSH 0.3.0-rc.2 ????? ?????? ?? ????????????.

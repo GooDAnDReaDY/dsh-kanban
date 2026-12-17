@@ -43,11 +43,10 @@
 
 ---
 
-### v0.2.47 更新亮点
-- **严格 Cordis Proxy 兼容性与设置页修复**: 所有可选 DSH 服务（`costMeter`、`lanSettings`、`configForms`、`layout`、`settings`、`timeMachine`）均安全通过 `ctx.get(...)` 读取，并补齐 `settings.subtitle` 与 `hint.workspaceClaimBoundaries` 词条。
-- **原生会话跳转与工作区关联**: 打开任务会话改为调用 `uiWorkspace.openSession`；新建任务会话自动挂载至对应项目工作区，并在清理 worktree 时保护共享项目工作区不被误删。
-- **深度代码审计修复与默认配置匿名化**: 补齐后端路由依赖与 `outbox`、修复 `db.isTransaction` 嵌套事务检查、修复客户端路径与通知提示并移除远程配置硬编码主机信息。
-
+### v0.2.52 更新亮点
+- **工作树归属围栏与安全导入**: diff、commits、discard、snapshot 与 rollback 处理器在操作 Git 前校验规范路径、仓库归属与工作树注册；看板导入会清理不安全的 branch、路径和非 HTTP 任务链接。
+- **完整远程模式与强化信任边界**: 远程模式代理所有 `/dsh-kanban/*` 路由（含 SSE），所有启动路径使用配置的 git runner 与 workspace registry，设置页一键更新接受 DSH Desktop 的 loopback 请求，并对 `remoteSudoUser` 进行严格校验。
+- **存储、看门狗、启动与 UI 修复**: `stalled` 正确往返 SQLite，看门狗扫描所有看板，batch 返回缺少模型选择错误，依赖检查覆盖代理启动，校验子任务列，设置卡片支持 `aria-expanded`，任务链接强制 http(s) allowlist。
 ---
 
 ## 🏗️ 架构设计

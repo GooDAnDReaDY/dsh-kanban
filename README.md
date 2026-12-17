@@ -43,11 +43,10 @@ Managing concurrent software tasks across multiple autonomous AI agents easily l
 
 ---
 
-### What's New in v0.2.47
-- **Strict Cordis Proxy & Settings UI Resilience**: Optional DSH services (`costMeter`, `lanSettings`, `configForms`, `layout`, `settings`, `timeMachine`) are resolved safely via `ctx.get(...)`, and `settings.subtitle` / `hint.workspaceClaimBoundaries` translations are included.
-- **Native Session Navigation & Workspace Attachment**: Opening a task chat uses `uiWorkspace.openSession`; newly created task sessions attach automatically to the matching DSH project workspace while worktree cleanup guards against deleting shared project workspaces.
-- **Deep Audit Fixes & Clean Anonymized Defaults**: Wired missing server route dependencies, nested SQLite transactions (`db.isTransaction`), board-aware session error transitions, client notice/route fixes, and neutral remote SSH defaults.
-
+### What's New in v0.2.52
+- **Worktree Ownership Fencing & Safe Imports**: Diff, commits, discard, snapshot and rollback handlers now verify worktree path, repository ownership and worktree registration before touching Git; board imports sanitize unsafe branches, paths and non-HTTP task links.
+- **Complete Remote Mode & Hardened Trust**: Remote mode relays every `/dsh-kanban/*` route (including SSE), all launch paths use the configured git runner and workspace registry, the one-click updater accepts DSH Desktop loopback requests, and `remoteSudoUser` is strictly validated.
+- **Store, Watchdog, Launch & UI Fixes**: `stalled` round-trips through SQLite, watchdog scans all boards, batch rejects missing model selection, dependency gates apply to agent launches, subtask columns are validated, settings card exposes `aria-expanded`, and task links use an http(s) allowlist.
 ---
 
 ## 🏗️ Architecture
