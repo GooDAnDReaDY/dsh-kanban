@@ -320,3 +320,7 @@ This service only creates a card. It does not launch an agent, create a branch,
 create a worktree, or accept credentials from a consumer. The canonical
 consumer contract for task provisioning is
 dsh-drives.task-provision.v1.
+
+## Requirements
+
+- DeepSeek Harness (`dsh`), `engines.dsh`: `>=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0`.
